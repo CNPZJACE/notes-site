@@ -21,12 +21,12 @@ jobs:
 
     steps:
       - name: Checkout Quartz
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Checkout ObsidianVault
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: CNPZJACE/ObsidianVault
           token: ${{ secrets.OBSIDIAN_TOKEN }}
@@ -40,7 +40,7 @@ jobs:
           find content -type f
 
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -80,7 +80,7 @@ jobs:
           echo "OK: 无外部字体与 CDN 请求，robots.txt 已就位"
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: public
 
@@ -95,4 +95,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
